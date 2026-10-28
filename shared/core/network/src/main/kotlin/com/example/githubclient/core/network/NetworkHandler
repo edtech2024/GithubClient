@@ -1,0 +1,27 @@
+package com.example.githubclient.core.network
+
+import com.example.githubclient.domain.model.ApiResult
+import com.example.githubclient.domain.util.ErrorHandler
+import kotlin.coroutines.cancellation.CancellationException
+
+public inline fun <R> runCatchingCancellable(block: () -> R): Result<R> {
+    return try {
+        Result.success(block())
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Throwable) {
+        Result.failure(e)
+    }
+}
+
+public suspend fun <T, R> handleKmpApiResponse(
+    errorHandler: ErrorHandler,
+    execute: suspend () -> T,
+    mapSuccess: (T) -> R
+): ApiResult<R> {
+    val result = runCatchingCancellable { execute() }
+    return result.fold(
+        onSuccess = { dto -> ApiResult.Success(mapSuccess(dto)) },
+        onFailure = { throwable -> ApiResult.Error(errorHandler.mapThrowable(throwable)) }
+    )
+}

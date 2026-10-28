@@ -1,0 +1,16 @@
+package com.example.githubclient.core.database
+
+import androidx.room.RoomDatabase
+import android.content.Context
+import androidx.room.Room
+import kotlin.reflect.KClass
+
+public class DatabaseProvider(private val context: Context) {
+    public fun <T : RoomDatabase> createBuilder(dbName: String, dbClass: KClass<T>): RoomDatabase.Builder<T> {
+        return Room.databaseBuilder(
+            context = context.applicationContext,
+            name = context.applicationContext.getDatabasePath(dbName).absolutePath,
+            klass = dbClass
+        ).fallbackToDestructiveMigration()
+    }
+}

@@ -1,0 +1,15 @@
+package com.example.githubclient.domain.model
+
+public sealed interface ApiResult<out T> {
+    public object Loading : ApiResult<Nothing>
+    public data class Success<out T>(val data: T) : ApiResult<T>
+    public data class Error(val error: AppError) : ApiResult<Nothing>
+}
+
+public inline fun <T, R> ApiResult<T>.map(transform: (T) -> R): ApiResult<R> {
+    return when (this) {
+        is ApiResult.Success -> ApiResult.Success(transform(data))
+        is ApiResult.Error -> ApiResult.Error(error)
+        is ApiResult.Loading -> ApiResult.Loading
+    }
+}

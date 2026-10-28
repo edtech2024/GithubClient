@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">GithubClient</string>
+    <string name="personal_access_token">Personal access token</string>
+    <string name="btn_auth">Войти</string>
+    <string name="cant_be_blank">Поле не может быть пустым</string>
+    <string name="token_hint">Введите ghp_ токен...</string>
+    <string name="title_repositories">Репозитории</string>
+    <string name="stars_label">Звезды</string>
+    <string name="forks_label">Форки</string>
+    <string name="watchers_label">Просмотры</string>
+    <string name="error_network">Отсутствует интернет. Показана оффлайн-копия.</string>
+    <string name="error_unauthorized">Сессия устарела. Войдите в аккаунт заново.</string>
+    <string name="error_not_found">Ресурсы или данные не найдены на серверах.</string>
+    <string name="error_server">Сбой серверов GitHub. Попробуйте позже.</string>
+    <string name="error_unknown">Технический сбой системы: %1$s</string>
+    <string name="retry">Повторить</string>
+    <string name="ok">OK</string>
+</resources>

@@ -1,0 +1,9 @@
+package com.example.githubclient.domain.dispatchers
+
+import kotlinx.coroutines.CoroutineDispatcher
+
+public data class AppDispatchers(
+    val main: CoroutineDispatcher,
+    val io: CoroutineDispatcher,
+    val default: CoroutineDispatcher
+)

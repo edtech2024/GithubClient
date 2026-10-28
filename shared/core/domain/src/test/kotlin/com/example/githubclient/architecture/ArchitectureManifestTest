@@ -1,0 +1,37 @@
+package com.example.githubclient.architecture
+
+import com.lemonappdev.konsist.api.Konsist
+import com.lemonappdev.konsist.api.ext.list.withNameEndingWith
+import com.lemonappdev.konsist.api.verify.assert
+import kotlin.test.Test
+
+class ArchitectureManifestTest {
+
+    private val projectScope = Konsist.scopeFromProject()
+
+    @Test
+    fun `domain layer must be pure and never import framework libraries`() {
+        Konsist
+            .scopeFromPackage("com.example.githubclient.domain")
+            .files
+            .assert { file ->
+                file.hasNoImports { import ->
+                    import.name.contains("io.ktor") ||
+                    import.name.contains("androidx.room") ||
+                    import.name.contains("android.content")
+                }
+            }
+    }
+
+    @Test
+    fun `all implementations inside feature modules must be internal`() {
+        val useCases = projectScope.classes().withNameEndingWith("UseCase")
+        val viewModels = projectScope.classes().withNameEndingWith("ViewModel")
+        val repositories = projectScope.classes().withNameEndingWith("RepositoryImpl")
+        val daos = projectScope.interfaces().withNameEndingWith("Dao")
+
+        (useCases + viewModels + repositories + daos).assert { classModel ->
+            classModel.hasInternalModifier
+        }
+    }
+}
